@@ -1,0 +1,131 @@
+<!-- search-results-page.component.html -->
+ <!-- /TOP HEADER -->
+
+  <!-- MAIN HEADER -->
+  <div id="header">
+    <div class="container">
+      <div class="row">
+        <!-- LOGO -->
+        <div class="col-md-3">
+          <div class="header-logo">
+            <a routerLink="/" class="logo">
+              <img src="./assets/img/logo.png" alt="">
+            </a>
+          </div>
+        </div>
+        <!-- /LOGO -->
+
+        <!-- SEARCH BAR -->
+        <div class="col-md-6">
+          <div class="header-search">
+          
+		<!-- home.component.html -->
+<form >
+  <input class="input"  placeholder="Search here" name="searchQuery">
+  <button class="search-btn" type="submit">Search</button>
+</form>
+</div>
+        </div>
+          
+
+  
+          
+        <!-- /SEARCH BAR -->
+
+        <!-- ACCOUNT -->
+        <div class="col-md-3 clearfix">
+          <div class="header-ctn">
+            <!-- Wishlist -->
+            <div>
+              <a routerLink="/wishlist">
+                <i class="fa fa-heart-o"></i>
+                <span>Your Wishlist</span>
+                <div class="qty">2</div>
+              </a>
+            </div>
+            <!-- /Wishlist -->
+
+            <!-- Cart -->
+            <div class="dropdown">
+              <a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                <i class="fa fa-shopping-cart"></i>
+                <span>Your Cart</span>
+                <div class="qty">3</div>
+              </a>
+              <div class="cart-dropdown">
+                <!-- Contenu du panier -->
+              </div>
+            </div>
+            <!-- /Cart -->
+
+            <!-- Menu Toogle -->
+            <div class="menu-toggle">
+              <a href="#">
+                <i class="fa fa-bars"></i>
+                <span>Menu</span>
+              </a>
+            </div>
+            <!-- /Menu Toogle -->
+          </div>
+        </div>
+        <!-- /ACCOUNT -->
+      </div>
+    </div>
+  </div>
+  <!-- /MAIN HEADER -->
+
+<!-- /HEADER -->
+
+<!-- NAVIGATION -->
+<nav id="navigation">
+  <div class="container">
+    <div id="responsive-nav">
+      <ul class="main-nav nav navbar-nav">
+        <li class="active"><a routerLink="/">Home</a></li>
+        <li><a href="#">Hot Deals</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a routerLink="/store">Laptops</a></li>
+        <li><a routerLink="/store">Smartphones</a></li>
+        <li><a routerLink="/store">Cameras</a></li>
+        <li><a routerLink="/store">Accessories</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- /NAVIGATION -->
+<div *ngIf="searchResults.length > 0" class="results-container">
+  <h2 class="as-title-block-left"><span class="a-color-base">Results</span></h2>
+  <div class="row">
+    <div *ngFor="let result of searchResults" class="col-md-3 col-xs-5">
+      <div class="product">
+        <div class="product-img">
+          <img [src]="result.imagePath || 'https://via.placeholder.com/250'" alt="{{ result.name }}" class="img-responsive">
+          <div class="product-label">
+            <span class="new" *ngIf="result.isNew">NEW</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <p class="product-category">{{ result.category || 'Category' }}</p>
+          <h3 class="product-name"><a [routerLink]="['/product', result.id]">{{ result.name }}</a></h3>
+          <h4 class="product-price">
+            {{ result.price | currency:'EUR' }}
+            <del class="product-old-price" *ngIf="result.oldPrice">{{ result.oldPrice | currency:'EUR' }}</del>
+          </h4>
+          <div class="product-btns">
+            <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
+            <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
+            <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
+          </div>
+        </div>
+        <div class="add-to-cart">
+          
+        <a [routerLink]="['/product', result.id]" class="add-to-cart-btn"><i class="fa fa-eye"></i> add to card</a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="searchResults.length === 0" class="no-results">
+  <p>Aucun produit trouvé pour "{{ query }}".</p>
+</div>
